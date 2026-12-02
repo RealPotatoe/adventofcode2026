@@ -2,29 +2,15 @@ package main
 
 import (
 	"cmp"
-	"flag"
 	"fmt"
 	"maps"
-	"os"
 	"slices"
 
 	"adventofcode2026/internal/aoc"
 )
 
 func main() {
-	sample := flag.Bool("sample", false, "use sample.txt instead of input.txt")
-	flag.Parse()
-
-	file := "input.txt"
-	if *sample {
-		file = "sample.txt"
-	}
-
-	nums, err := aoc.ReadInts(file)
-	if err != nil {
-		fmt.Fprintln(os.Stderr, "error:", err)
-		os.Exit(1)
-	}
+	nums := aoc.ParseInts(aoc.Input())
 
 	fmt.Println("Part 1:", part1(nums))
 	fmt.Println("Part 2:", part2(nums))

@@ -1,21 +1,35 @@
 package main
 
 import (
-	"errors"
-	"io/fs"
 	"testing"
 
 	"adventofcode2026/internal/aoc"
 )
 
+const sample = `57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76`
+
 func TestSample(t *testing.T) {
-	nums, err := aoc.ReadInts("sample.txt")
-	if errors.Is(err, fs.ErrNotExist) {
-		t.Skip("sample.txt not present")
-	}
-	if err != nil {
-		t.Fatal(err)
-	}
+	nums := aoc.ParseInts(sample)
 
 	tests := []struct {
 		name string
